@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa Ana Digital · Presentaciones Digitales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="login-bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <div class="school-badge"><span>🏫</span></div>
+        <h1 class="school-name">I.E. Santa Ana</h1>
+        <p class="school-sub">Tecnología e Informática · Grado 8°</p>
+      </div>
+      <div class="lesson-pill"><span class="pill-icon">💻</span>Presentaciones Digitales</div>
+      <form id="form-login" novalidate>
+        <div class="inp-wrap">
+          <span class="inp-icon">👤</span>
+          <input id="inp-user" type="text" placeholder="Tu usuario" autocomplete="off" />
+        </div>
+        <div class="inp-wrap">
+          <span class="inp-icon">🔒</span>
+          <input id="inp-pass" type="password" placeholder="Contraseña" />
+        </div>
+        <p id="login-error" class="login-err hidden">⚠️ Usuario o contraseña incorrectos.</p>
+        <button type="submit" class="btn-login"><span>Entrar</span><span class="btn-arrow">→</span></button>
+      </form>
+      <p class="login-hint">¿No tienes cuenta? Pídele al docente que te registre 😊</p>
+    </div>
+    <div class="login-deco">
+      <div class="deco-card dc1">📊 PowerPoint</div>
+      <div class="deco-card dc2">🎨 Canva</div>
+      <div class="deco-card dc3">🌐 Google Slides</div>
+      <div class="deco-card dc4">🌀 Prezi</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ESTUDIANTE ══════════════ -->
+<div id="screen-student" class="screen">
+  <header class="s-header">
+    <div class="s-header-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <div class="s-logo"><span>📚</span><span class="s-logo-text">Presentaciones Digitales</span></div>
+    </div>
+    <div class="s-header-right">
+      <div class="xp-bar-wrap">
+        <div class="xp-bar-bg"><div class="xp-bar-fill" id="xp-fill"></div></div>
+        <span class="xp-label" id="xp-label">0 / 6 temas</span>
+      </div>
+      <button class="btn-home-header" id="btn-home-header" title="Ir a inicio">🏠</button>
+      <div class="user-chip">
+        <div class="user-chip-av" id="std-av">E</div>
+        <span id="std-name">Estudiante</span>
+      </div>
+      <button class="btn-out" id="btn-out-std">Salir</button>
+    </div>
+  </header>
+
+  <div class="s-body">
+    <aside class="s-sidebar" id="s-sidebar">
+      <div class="sidebar-inner">
+        <p class="sidebar-label">LECCIÓN</p>
+        <div id="topic-list"></div>
+        <div class="stars-wrap">
+          <p class="sidebar-label" style="margin-top:12px">TU PROGRESO</p>
+          <div class="stars-row" id="stars-row"></div>
+          <p class="stars-msg" id="stars-msg">¡Completa los temas!</p>
+        </div>
+        <button class="btn-sidebar-home" id="btn-sidebar-home">🏠 Pantalla de inicio</button>
+      </div>
+    </aside>
+
+    <main class="s-main" id="s-main">
+
+      <!-- BIENVENIDA -->
+      <div id="state-welcome" class="state-welcome">
+        <div class="welcome-hero">
+          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=900&q=80" alt="Bienvenida" class="welcome-img"/>
+          <div class="welcome-overlay"></div>
+          <div class="welcome-text">
+            <h1>¡Bienvenido/a al taller! 🎉</h1>
+            <p>Aprende a crear presentaciones digitales increíbles paso a paso</p>
+            <button class="btn-start" id="btn-start">Comenzar Tema 1 →</button>
+          </div>
+        </div>
+        <div class="welcome-chips">
+          <div class="w-chip">⏱️ 6 temas</div>
+          <div class="w-chip">📝 Quiz con calificación</div>
+          <div class="w-chip">🏆 Avance guardado</div>
+          <div class="w-chip">🎨 Diseño · Contenido · Exposición</div>
+        </div>
+        <div id="welcome-topics-preview" class="welcome-topics-preview"></div>
+      </div>
+
+      <!-- TEMA -->
+      <div id="state-topic" class="state-topic hidden">
+        <div class="topic-hero">
+          <img id="topic-hero-img" src="" alt=""/>
+          <div class="topic-hero-overlay"></div>
+          <div class="topic-hero-text">
+            <span class="topic-num-badge" id="topic-num-badge">Tema 1</span>
+            <h2 id="topic-title"></h2>
+          </div>
+        </div>
+
+        <div class="topic-content-wrap">
+          <div class="topic-body" id="topic-body"></div>
+
+          <!-- Separador -->
+          <div class="quiz-divider" id="quiz-divider">
+            <div class="divider-line"></div>
+            <div class="divider-badge">📝 QUIZ DE COMPRENSIÓN</div>
+            <div class="divider-line"></div>
+          </div>
+
+          <!-- Quiz sin responder -->
+          <div id="quiz-wrap" class="quiz-wrap">
+            <div class="quiz-intro-box">
+              <p id="quiz-intro-msg">Responde todas las preguntas y presiona <strong>Enviar</strong>. Recibirás tu calificación al finalizar.</p>
+            </div>
+            <div id="quiz-questions-list"></div>
+            <div class="quiz-actions">
+              <button class="btn-submit-quiz" id="btn-submit-quiz">
+                <span>Enviar respuestas</span> 🚀
+              </button>
+            </div>
+          </div>
+
+          <!-- RESULTADO DEL QUIZ -->
+          <div id="quiz-result-screen" class="quiz-result-screen hidden">
+            <div class="qrs-card">
+              <div class="qrs-emoji" id="qrs-emoji">🎉</div>
+              <h3 class="qrs-title" id="qrs-title">¡Excelente!</h3>
+              <div class="qrs-score-row">
+                <div class="qrs-score-box">
+                  <span class="qrs-score-num" id="qrs-correct">3</span>
+                  <span class="qrs-score-label">Correctas</span>
+                </div>
+                <div class="qrs-div-v"></div>
+                <div class="qrs-score-box">
+                  <span class="qrs-score-num" id="qrs-wrong">0</span>
+                  <span class="qrs-score-label">Incorrectas</span>
+                </div>
+                <div class="qrs-div-v"></div>
+                <div class="qrs-nota-box">
+                  <span class="qrs-nota" id="qrs-nota">5.0</span>
+                  <span class="qrs-score-label">Nota (1–5)</span>
+                </div>
+              </div>
+              <div class="qrs-stars" id="qrs-stars"></div>
+              <p class="qrs-msg" id="qrs-msg">Tu progreso ha sido guardado.</p>
+              <div class="qrs-nav">
+                <button class="qrs-btn qrs-btn-sec" id="qrs-btn-prev">← Anterior</button>
+                <button class="qrs-btn qrs-btn-home" id="qrs-btn-home">🏠 Inicio</button>
+                <button class="qrs-btn qrs-btn-pri" id="qrs-btn-next">Siguiente →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tema ya completado (revisando) -->
+          <div id="quiz-done-msg" class="quiz-done-msg hidden">
+            <div class="done-badge">✅ Tema completado</div>
+            <div class="done-summary" id="done-summary"></div>
+            <div class="qrs-nav" style="margin-top:16px">
+              <button class="qrs-btn qrs-btn-sec" id="done-btn-prev">← Anterior</button>
+              <button class="qrs-btn qrs-btn-home" id="done-btn-home">🏠 Inicio</button>
+              <button class="qrs-btn qrs-btn-pri" id="done-btn-next">Siguiente →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LECCIÓN COMPLETA -->
+      <div id="state-finished" class="state-finished hidden">
+        <div class="finished-card">
+          <div class="confetti-row">🎊 🏆 🎉 ⭐ 🎊</div>
+          <h2>¡Felicitaciones!</h2>
+          <p>Completaste todos los temas del taller<br><strong>Presentaciones Digitales</strong></p>
+          <p class="finish-sub">Docente: Hugo Ortiz Betancur · I.E. Santa Ana</p>
+          <div class="finished-actions">
+            <button class="btn-review" id="btn-review">📖 Repasar temas</button>
+            <button class="btn-gohome" id="btn-gohome">🏠 Ir a inicio</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════ DOCENTE ══════════════ -->
+<div id="screen-teacher" class="screen">
+  <header class="t-header">
+    <span class="t-logo">🏫 Panel Docente · I.E. Santa Ana</span>
+    <div class="t-tabs">
+      <button class="t-tab active" data-tab="progress">📊 Progreso</button>
+      <button class="t-tab" data-tab="topics">📝 Temas</button>
+      <button class="t-tab" data-tab="students">👥 Estudiantes</button>
+    </div>
+    <button class="btn-out" id="btn-out-teacher">Salir</button>
+  </header>
+
+  <div id="panel-progress" class="t-panel active">
+    <div class="t-panel-head">
+      <h2>📊 Progreso & Resultados del Quiz</h2>
+      <p>Detalle del avance de cada estudiante: aciertos, fallos, calificación y opción de <strong>resetear el progreso</strong>.</p>
+    </div>
+    <div id="progress-content"></div>
+  </div>
+
+  <div id="panel-topics" class="t-panel hidden">
+    <div class="t-panel-head">
+      <h2>📝 Gestión de Temas</h2>
+      <p>Agrega, edita o elimina temas de la lección.</p>
+      <button class="btn-add-t" id="btn-add-topic">+ Nuevo tema</button>
+    </div>
+    <div id="topics-admin"></div>
+  </div>
+
+  <div id="panel-students" class="t-panel hidden">
+    <div class="t-panel-head">
+      <h2>👥 Gestión de Estudiantes</h2>
+      <p>Registra y administra los estudiantes del grado 8°.</p>
+    </div>
+    <div class="new-student-box">
+      <h3>Registrar nuevo estudiante</h3>
+      <div class="new-s-form">
+        <input id="ns-name" type="text" placeholder="Nombre completo"/>
+        <input id="ns-user" type="text" placeholder="Usuario"/>
+        <input id="ns-pass" type="text" placeholder="Contraseña"/>
+        <button class="btn-reg" id="btn-reg-student">Registrar</button>
+      </div>
+      <p id="reg-msg" class="reg-msg hidden"></p>
+    </div>
+    <div id="students-list"></div>
+  </div>
+</div>
+
+<!-- MODAL TEMA -->
+<div id="modal" class="modal-bg hidden">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h3 id="modal-title">Nuevo Tema</h3>
+      <button class="modal-x" id="modal-x">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Título del tema</label>
+      <input id="m-title" type="text" placeholder="Título..."/>
+      <label>URL de imagen de portada</label>
+      <input id="m-img" type="text" placeholder="https://images.unsplash.com/photo-..."/>
+      <label>Contenido (HTML permitido)</label>
+      <textarea id="m-content" rows="9" placeholder="Contenido del tema..."></textarea>
+      <label>Preguntas del quiz (una por línea)</label>
+      <p class="modal-hint">Formato: <code>Pregunta | OpciónA | OpciónB | OpciónC | OpciónD | LetraCorrecta</code></p>
+      <textarea id="m-quiz" rows="6" placeholder="¿Qué es una presentación? | Un texto | Diapositivas | Hoja de cálculo | Video | B"></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">Cancelar</button>
+        <button class="btn-save" id="modal-save">Guardar tema</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RESET -->
+<div id="modal-reset" class="modal-bg hidden">
+  <div class="modal-box" style="max-width:420px">
+    <div class="modal-hd">
+      <h3>⚠️ Resetear avance</h3>
+      <button class="modal-x" id="modal-reset-x">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:20px">
+        ¿Seguro que deseas <strong style="color:var(--accent2)">borrar todo el avance</strong> de <strong id="reset-student-name" style="color:var(--text)"></strong>?<br>
+        Se eliminarán sus respuestas, calificaciones y temas completados. <strong>Esta acción no se puede deshacer.</strong>
+      </p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-reset-cancel">No, cancelar</button>
+        <button class="btn-reset-confirm" id="btn-reset-confirm">Sí, resetear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
